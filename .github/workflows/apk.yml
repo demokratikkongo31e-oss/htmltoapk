@@ -1,0 +1,13 @@
+name: APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: unzip -o '*.zip' && bash build.sh
+      - run: gh release create v${{ github.run_number }} HTMLtoAPK.apk --title "HTML to APK" --notes ""
+        env:
+          GH_TOKEN: ${{ github.token }}
